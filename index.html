@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="APPLIX 2027 - 1st International Conference on Advanced AI and Implementations">
+  <title>APPLIX 2027 — Advanced AI and Implementations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #082a55;
+      --blue: #1f63ac;
+      --sky: #eaf3fb;
+      --red: #ce2c2c;
+      --orange: #d96b28;
+      --ink: #13233a;
+      --muted: #66748a;
+      --line: #dfe6ef;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+    }
+    .topbar .container {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toplinks { display: flex; gap: 22px; }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #edf1f5;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      object-fit: contain;
+    }
+    .logo-img { width: 52px; height: 52px; object-fit: contain; }
+    .college-logo-img { width: 210px; height: auto; object-fit: contain; }
+    .brand strong { font-size: 16px; }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      margin-top: 3px;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .links a:hover { color: var(--blue); }
+    .menu { display: none; border: 0; background: none; font-size: 25px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 21px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid transparent;
+    }
+    .btn.orange { background: #ed9e39; color: #fff; }
+    .btn.blue { background: var(--blue); color: #fff; }
+    .btn.outline {
+      border-color: #cbd9e6;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .hero {
+      min-height: 560px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(5,38,76,.96), rgba(8,55,96,.82) 55%, rgba(10,87,117,.35)),
+        url("https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1800&q=85") center/cover;
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      align-items: center;
+      gap: 50px;
+    }
+    .eyebrow {
+      color: #77d2c7;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2.2px;
+    }
+    .hero h1 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.04;
+      margin: 16px 0;
+      letter-spacing: -2px;
+    }
+    .hero h1 em { display: block; color: #f3aa50; font-style: normal; }
+    .hero p {
+      max-width: 660px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #dfeaf4;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+
+    .conference-badge {
+      text-align: center;
+      background: rgba(255,255,255,.94);
+      color: var(--navy);
+      border-radius: 50%;
+      aspect-ratio: 1;
+      width: 270px;
+      margin-left: auto;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 50px #06182e55;
+    }
+    .conference-badge span { display: block; }
+    .conference-badge .edition {
+      color: var(--red);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+    .conference-badge .applix {
+      font-family: "Manrope", sans-serif;
+      font-size: 43px;
+      font-weight: 800;
+    }
+    .conference-badge .year {
+      font-size: 18px;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .date-strip {
+      margin-top: -35px;
+      position: relative;
+      z-index: 3;
+    }
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #fff;
+      box-shadow: 0 16px 45px #102b5221;
+    }
+    .date-item {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 25px;
+      border-right: 1px solid var(--line);
+    }
+    .date-item:last-child { border-right: 0; }
+    .date-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--sky);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .date-item strong { display: block; }
+    .date-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    section { padding: 86px 0; }
+    .heading { margin-bottom: 34px; }
+    .heading h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.12;
+      margin: 8px 0;
+    }
+    .heading p { color: var(--muted); line-height: 1.7; }
+    .kicker {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .about { background: #f7f9fb; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .copy p { line-height: 1.78; color: #59677a; }
+    .info-card {
+      background: #fff;
+      border-left: 4px solid var(--blue);
+      padding: 28px;
+      box-shadow: 0 12px 35px #082a550d;
+    }
+    .info-card h3 { margin: 0 0 14px; }
+    .committee-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+    .panel h3 {
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--sky);
+      color: var(--navy);
+    }
+    .person {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #edf1f5;
+    }
+    .person:last-child { border-bottom: 0; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+    }
+    .person strong { display: block; font-size: 14px; }
+    .person span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 3px;
+    }
+    .committee-role {
+      margin: 18px 0 8px;
+      color: var(--blue);
+      font: 800 12px "Manrope", sans-serif;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .topic-card {
+      padding: 26px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+    }
+    .topic-card h3 {
+      margin: 0 0 14px;
+      font-family: "Manrope", sans-serif;
+    }
+    .topic-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #56667b;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .speakers {
+      background: var(--navy);
+      color: #fff;
+    }
+    .speakers .kicker { color: #70ccc1; }
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .speaker {
+      background: #fff;
+      color: var(--ink);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .speaker-photo {
+      height: 180px;
+      width: 140px;
+      max-width: 82%;
+      display: block;
+      margin: 12px auto 6px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center center;
+      background: #edf2f7;
+      padding: 4px;
+    }
+    .speaker-body {
+      min-height: 110px;
+      padding: 10px;
+    }
+    .speaker-body,
+    .speaker-body strong,
+    .speaker-body span {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12px;
+    }
+    .javed-photo {
+      object-fit: cover;
+      object-position: 50% 20%;
+      transform: scale(1);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 32px;
+    }
+    .timeline {
+      border-left: 2px solid var(--line);
+      padding-left: 24px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .timeline-item:before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      left: -30px;
+      top: 6px;
+    }
+    .timeline-item strong { display: block; }
+    .timeline-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .fees {
+      background: var(--sky);
+      padding: 24px;
+    }
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-top: 12px;
+    }
+    .fee-table th, .fee-table td {
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      font-size: 13px;
+    }
+    .fee-table th {
+      background: var(--navy);
+      color: #fff;
+    }
+    .fee-table td:nth-child(n+2) { text-align: center; }
+
+    .register {
+      background: linear-gradient(135deg, #0e5e96, #15908d);
+      color: #fff;
+    }
+    .register-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+    .register h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 40px;
+      margin: 0 0 8px;
+    }
+    .register p { margin: 0; color: #d9edf0; }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 190px 190px;
+      gap: 22px;
+      margin-top: 22px;
+    }
+    .account-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+    .account-card h4 {
+      margin: 0 0 12px;
+      color: var(--navy);
+    }
+    .account-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #edf1f5;
+      font-size: 13px;
+    }
+    .account-row:last-child { border-bottom: 0; }
+    .account-row strong {
+      color: var(--navy);
+      text-align: right;
+    }
+    .qr-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: center;
+    }
+    .qr-card img {
+      width: 166px;
+      height: 166px;
+      object-fit: contain;
+      margin: auto;
+    }
+    .qr-card span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .qr-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .qr-row .qr-card img {
+      width: 150px;
+      height: 150px;
+    }
+    .register-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .register-actions .btn.outline {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    footer {
+      background: #061429;
+      color: #dce6f1;
+      padding: 55px 0 25px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 50px;
+    }
+    .footer-grid h3 { font-size: 15px; }
+    .footer-grid p, .footer-grid a {
+      color: #9aacbd;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-links { display: grid; }
+    .footer-bottom {
+      border-top: 1px solid #ffffff12;
+      margin-top: 35px;
+      padding-top: 20px;
+      color: #7f92a8;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .footer-location-card {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 92px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 6px;
+      transition: transform .2s, background .2s;
+    }
+    .footer-location-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.1); }
+    .footer-location-card img { width: 82px; height: 72px; object-fit: contain; background: #fff; border-radius: 4px; }
+    .footer-location-card div { display: flex; flex-direction: column; }
+    .footer-location-card strong { color: #fff; font-size: 13px; }
+    .footer-location-card span { color: #9aacbd; font-size: 11px; }
+    .footer-location-card b { color: #70ccc1; font-size: 11px; margin-top: 5px; }
+    .footer-email { margin: 10px 0 0; }
+
+    .instagram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .instagram-link img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: #9aacbd;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .social-link img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .topbar { display: none; }
+      .menu { display: block; }
+      .links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #fff;
+        box-shadow: 0 15px 30px #082a5522;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .links.open { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .conference-badge { display: none; }
+      .date-grid, .about-grid, .committee-grid, .schedule-grid, .footer-grid, .payment-grid {
+        grid-template-columns: 1fr;
+      }
+      .payment-grid .qr-card { max-width: 220px; width: 100%; }
+      .date-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .speaker-grid { grid-template-columns: repeat(2, 1fr); }
+      .topics-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .brand strong { display: none; }
+      .hero { min-height: 520px; }
+      .hero-actions, .register-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .date-strip { margin-top: 0; }
+      .hero h1 { letter-spacing: -1px; }
+      .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .speaker-photo { height: 140px; width: 110px; }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .links .btn { width: 100%; }
+    }
+
+    .committee-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 28px;
+    }
+    .committee-columns > div {
+      min-height: 100%;
+    }
+
+    @media (max-width: 620px) {
+      .committee-columns { grid-template-columns: 1fr; }
+    }
+
+    .college-emblem {
+      position: fixed;
+      top: 92px;
+      right: 18px;
+      z-index: 80;
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      padding: 6px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid rgba(8,42,85,.12);
+      box-shadow: 0 10px 28px rgba(8,42,85,.18);
+    }
+
+    @media (max-width: 620px) {
+      .college-emblem { width: 68px; height: 68px; top: 88px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>26–27 February 2027 · Hyderabad, India</span>
+      <div class="toplinks"><a href="#schedule">Important Dates</a><a href="#contact">Contact</a></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="APPLIX 2027 home">
+        <img class="logo-img" src="assets/applix-logo.png" alt="APPLIX 2027 logo">
+        <div>
+          <strong>APPLIX 2027</strong>
+          <small>International Conference</small>
+        </div>
+      </a>
+      <button class="menu" aria-label="Toggle menu">☰</button>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#committee">Committee</a>
+        <a href="#topics">Topics</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#schedule">Schedule</a>
+        <a class="btn orange" href="https://forms.gle/nWxqBi82BCDERRAp6" target="_blank" rel="noopener">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">1st International Conference</div>
+        <h1>Advanced AI &amp; <em>Implementations</em></h1>
+        <p>APPLIX 2027 brings researchers and innovators together to explore advances in artificial intelligence, from algorithms and deep learning to real-world applications.</p>
+        <div class="hero-actions">
+          <a class="btn orange" href="https://forms.gle/nWxqBi82BCDERRAp6" target="_blank" rel="noopener">Register for Conference</a>
+          <a class="btn outline" href="#topics">Explore Topics</a>
+        </div>
+      </div>
+      <div class="conference-badge">
+        <img src="assets/applix-logo.png" alt="APPLIX 2027 conference logo" style="width:230px;height:230px;object-fit:contain">
+      </div>
+    </div>
+  </header>
+
+  <div class="date-strip">
+    <div class="container date-grid">
+      <div class="date-item">
+        <div class="date-icon">26</div>
+        <div><strong>26–27 February 2027</strong><span>Conference dates</span></div>
+      </div>
+      <div class="date-item">
+        <div class="date-icon">⌖</div>
+        <div><strong>Samskruti College</strong><a href="https://www.google.com/maps/search/?api=1&query=Samskruti+College+of+Engineering+and+Technology+Ghatkesar+Hyderabad" target="_blank" rel="noopener" style="color:#64748b;font-size:12px"><span>Ghatkesar, Hyderabad — View on Google Maps</span></a></div>
+      </div>
+      <div class="date-item">
+        <div class="date-icon">AI</div>
+        <div><strong>Global Participation</strong><span>Researchers & Industry</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="about" id="about">
+      <div class="container">
+        <div class="heading">
+          <div class="kicker">About the Conference</div>
+          <h2>From Algorithms to Applications</h2>
+        </div>
+        <div class="about-grid">
+          <div class="copy">
+            <p><strong>APPLIX 2027</strong> is the International Conference on Advanced AI and Implementations hosted by Samskruti College of Engineering & Technology. The conference provides an interdisciplinary platform for exchanging cutting-edge AI-driven research.</p>
+            <p>The Department of Computer Science and Engineering (AI & ML) invites researchers, practitioners and industry professionals to present original, unpublished research. Major themes include intelligent systems, machine learning, deep learning, computer vision, natural language processing, data science and healthcare AI.</p>
+          </div>
+          <div class="info-card">
+            <h3>Host Institution</h3>
+            <p>Samskruti College of Engineering and Technology is located in Kondapur, Ghatkesar, Medchal–Malkajgiri District, Hyderabad, Telangana.</p>
+            <p>Established in 2005, the college is affiliated with JNTUH and recognised by AICTE and NAAC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="committee">
+      <div class="container">
+        <div class="heading">
+          <div class="kicker">Conference Leadership</div>
+          <h2>Organizing Committee</h2>
+        </div>
+        <div class="committee-grid">
+          <div class="panel">
+            <h3>Organizing Committee</h3>
+            <div class="committee-columns">
+              <div>
+                <div class="committee-role">Chief Patron</div>
+                <div class="person"><div class="avatar">AV</div><div><strong>Sri A V Ramana Reddy</strong><span>Chairman</span></div></div>
+
+                <div class="committee-role">Patrons</div>
+                <div class="person"><div class="avatar">MR</div><div><strong>Sri M. Rajendra Krishna</strong><span>Secretary</span></div></div>
+                <div class="person"><div class="avatar">AC</div><div><strong>Mrs A Charitha Reddy</strong><span>Secretary</span></div></div>
+
+                <div class="committee-role">Chairperson</div>
+                <div class="person"><div class="avatar">PJ</div><div><strong>Dr. P Janaki Ramulu</strong><span>Principal</span></div></div>
+
+                <div class="committee-role">Co-Chairpersons</div>
+                <div class="person"><div class="avatar">KS</div><div><strong>Dr. K. Shiva Keshava Reddy</strong><span>Academic Director</span></div></div>
+                <div class="person"><div class="avatar">SH</div><div><strong>Dr. K Shashidhar</strong><span>R&amp;D Head</span></div></div>
+                <div class="person"><div class="avatar">AS</div><div><strong>Mr. Aseenababu Shaik</strong><span>Dean of Academics</span></div></div>
+
+              </div>
+
+              <div>
+                <div class="committee-role">Convener</div>
+                <div class="person"><div class="avatar">AK</div><div><strong>Dr. A. Anil Kumar Reddy</strong><span>HOD, CSE (AI &amp; ML)</span></div></div>
+
+                <div class="committee-role">Organizing Secretary</div>
+                <div class="person"><div class="avatar">VS</div><div><strong>V. Veda Sri</strong><span>Assistant Professor, CSE (AI &amp; ML)</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="topics">
+      <div class="container">
+        <div class="heading">
+          <div class="kicker">Call for Papers</div>
+          <h2>Scope & Topics</h2>
+          <p>Submitted papers should fall within the conference scope and be submitted in camera-ready PDF format.</p>
+        </div>
+        <div class="topics-grid">
+          <div class="topic-card">
+            <h3>Machine Learning &amp; Deep Learning</h3>
+            <ul>
+              <li>Advanced Feature Engineering &amp; Algorithms</li>
+              <li>Deep Neural Networks &amp; Architectures</li>
+              <li>Reinforcement &amp; Transfer Learning</li>
+              <li>Explainable AI &amp; Model Interpretability</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Computer Vision &amp; Image Analytics</h3>
+            <ul>
+              <li>Image Processing &amp; Object Recognition</li>
+              <li>Computer Vision &amp; Image Recognition</li>
+              <li>Computational Imaging &amp; Video Applications</li>
+              <li>Medical Image Analysis &amp; Video Analysis</li>
+              <li>Visual Understanding &amp; Scene Analysis</li>
+              <li>3D Vision and Image Generation</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Natural Language Processing &amp; Generative AI</h3>
+            <ul>
+              <li>NLP, Text Analysis &amp; Sentiment Analysis</li>
+              <li>Large Language Models &amp; Transformers</li>
+              <li>Chatbots, Question Answering &amp; Summarization</li>
+              <li>Generative AI &amp; Multimodal AI</li>
+              <li>Speech &amp; Language Technologies</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Robotics &amp; Intelligent Systems</h3>
+            <ul>
+              <li>Autonomous &amp; Collaborative Robotics</li>
+              <li>Smart Intelligence &amp; Robot Sensors</li>
+              <li>Human-Robot Interaction</li>
+              <li>Intelligent Control Systems</li>
+              <li>Edge AI for Robotics</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Big Data &amp; Data Analytics</h3>
+            <ul>
+              <li>Big Data Processing &amp; Scalable Analytics</li>
+              <li>Predictive &amp; Prescriptive Analytics</li>
+              <li>Data Mining &amp; Knowledge Discovery</li>
+              <li>Time-Series &amp; Streaming Analytics</li>
+              <li>Data Visualization &amp; Data Science</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>AI in Healthcare &amp; Life Sciences</h3>
+            <ul>
+              <li>Clinical Decision Support Systems</li>
+              <li>Medical Diagnosis &amp; Prognosis</li>
+              <li>Biomedical Signals &amp; Images</li>
+              <li>Drug Discovery &amp; Personalized Medicine</li>
+              <li>AI in Public Health</li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>AI for Smart Agriculture &amp; Emerging Applications</h3>
+            <ul>
+              <li>Crop Monitoring &amp; Yield Prediction</li>
+              <li>Precision Farming &amp; Crop Monitoring</li>
+              <li>Soil, Water &amp; Disease Prediction</li>
+              <li>Smart Irrigation &amp; Resource Management</li>
+              <li>Smart Cities &amp; Industry Management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="speakers" id="speakers">
+      <div class="container">
+        <div class="heading">
+          <div class="kicker">Featured Speakers</div>
+          <h2>Speakers</h2>
+        </div>
+        <div class="speaker-grid">
+          <div class="speaker">
+            <img class="speaker-photo" src="assets/Deepak.png" alt="Dr. Deepak Mishra">
+            <div class="speaker-body"><center><strong>Dr. Deepak Mishra</strong><br><span>Professor in the Dept. of Avionics,<br> Institute of Space Science and Technology, Trivandrum</span></center></div>
+          </div>
+          <div class="speaker">
+            <img class="speaker-photo" src="assets/Dinesh.png" alt="Dr. Dinesh Reddy">
+            <div class="speaker-body"><center><strong>Dr. Dinesh Reddy</strong><br><span>Head Academics and Associate Professor,<br> Symbiosis International (Deemed University), Hyderabad</span></center></div>
+          </div>
+          <div class="speaker">
+            <img class="speaker-photo javed-photo" src="assets/javed.jpg?v=2" alt="Javed Muhammed">
+            <div class="speaker-body"><center><strong>Javed Muhammed</strong><br><span>CTO &amp; Co-Founder of Cheers Wisdom,<br> United States of America (USA)</span></center></div>
+          </div>
+          <div class="speaker">
+            <img class="speaker-photo" src="assets/Venu.jpeg" alt="V. Vishnu Nagarjun">
+            <div class="speaker-body"><center><strong>V. Vishnu Nagarjun</strong><br><span>Digital Product Area Owner of Intelligent Automation Team,<br> VOLVO, Bangalore</span></center></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <div class="heading">
+          <div class="kicker">Planning Your Participation</div>
+          <h2>Important Dates & Registration</h2>
+        </div>
+        <div class="schedule-grid">
+          <div class="timeline">
+            <div class="timeline-item"><strong>Abstract Submission</strong><span>25 December 2026</span></div>
+            <div class="timeline-item"><strong>Full Paper Submission</strong><span>15 January 2027</span></div>
+            <div class="timeline-item"><strong>Acceptance Notification</strong><span>30 January 2027</span></div>
+            <div class="timeline-item"><strong>Camera-Ready Submission</strong><span>10 February 2027</span></div>
+            <div class="timeline-item"><strong>Registration</strong><span>10 February 2027</span></div>
+            <div class="timeline-item"><strong>Conference Dates</strong><span>26–27 February 2027</span></div>
+          </div>
+          <div class="fees">
+            <h3>Registration Fee</h3>
+            <table class="fee-table">
+              <thead>
+                <tr>
+                  <th>Participant Category</th>
+                  <th>Indian (₹)</th>
+                  <th>Foreign (USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>UG / PG Students</td>
+                  <td>1,500</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>Research Scholars</td>
+                  <td>2,000</td>
+                  <td>25</td>
+                </tr>
+                <tr>
+                  <td>Faculty</td>
+                  <td>2,000</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td>Industry Professionals</td>
+                  <td>3,000</td>
+                  <td>40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="register" id="register">
+      <div class="container">
+        <div class="register-inner">
+          <div>
+            <h2>Present your research at APPLIX 2027</h2>
+            <p>Submission format: 5–6 pages in PDF, following IEEE double-column format.</p>
+          </div>
+          <div class="register-actions">
+            <a class="btn orange" href="https://forms.gle/nWxqBi82BCDERRAp6" target="_blank" rel="noopener">Register / Submit Paper</a>
+            <a class="btn outline" href="upi://pay?pa=conference2@sbi&amp;pn=Samskruti%20College&amp;cu=INR">Pay Registration Fee via UPI</a>
+          </div>
+        </div>
+
+        <div class="payment-grid">
+          <div class="account-card">
+            <h4>Account Details</h4>
+            <div class="account-row"><span>Name</span><strong>Samskruti College</strong></div>
+            <div class="account-row"><span>A/C No.</span><strong>43460214191</strong></div>
+            <div class="account-row"><span>IFSC Code</span><strong>SBIN0020450</strong></div>
+            <div class="account-row"><span>Bank Name</span><strong>State Bank of India, Ghatkesar</strong></div>
+            <div class="account-row"><span>UPI ID</span><strong>conference2@sbi</strong></div>
+          </div>
+          <div class="qr-card">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=166x166&amp;data=https%3A%2F%2Fforms.gle%2FnWxqBi82BCDERRAp6" alt="Registration scanner QR code">
+            <span>Registration Scanner</span>
+          </div>
+          <div class="qr-card">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=166x166&amp;data=upi%3A%2F%2Fpay%3Fpa%3Dconference2%40sbi%26pn%3DSamskruti%2520College%26cu%3DINR" alt="Bank UPI payment scanner QR code">
+            <span>Bank / UPI Scanner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><img class="logo-img" src="assets/applix-logo.png" alt="APPLIX 2027 logo"><div><strong>APPLIX 2027</strong><small>1st International Conference</small></div></div>
+          <img class="college-logo-img" src="assets/clg_logo1.png" alt="Samskruti College of Engineering and Technology" style="margin:18px 0 8px">
+          <p>Organized by Department of CSE (AI & ML), <br>Samskruti College of Engineering & Technology
+          <br>Kondapur, Ghatkesar, Hyderabad, Telangana-501301  
+          <br>Contact : +91 7207924413
+          <br>Email	: applix@samskruti.ac.in
+          <br><a class="instagram-link" href="https://www.instagram.com/samskruticollege?gwpx=azVjM2xvajBkYjJr" target="_blank" rel="noopener"><img src="assets/InstaIcon.jpeg" alt="Instagram"><span>Follow us on Instagram</span></a>
+          <a class="social-link" href="https://www.linkedin.com/in/samskruti-group-of-institutions/" target="_blank" rel="noopener"><img src="assets/LinkedinIcon.png" alt="Instagram"><span>Visit us on LinkedIn</span></a>
+          <a class="social-link" href="https://youtube.com/@applixinternationalconference?si=0G-Hl6AuP2MKAfzp" target="_blank" rel="noopener"><img src="assets/youtubeIcon.png" alt="Instagram"><span>Visit our YouTube Channel</span></a>
+         </p>
+        </div>
+        <div>
+          <h3>Conference</h3>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#topics">Call for Papers</a>
+            <a href="#committee">Committee</a>
+            <a href="#schedule">Important Dates</a>
+          </div>
+        </div>
+        <div>
+          <h3>Venue &amp; Location</h3>
+          <a class="footer-location-card" href="https://maps.app.goo.gl/FMLkCzHyY2ZF7zQB9" target="_blank" rel="noopener">
+            <img src="assets/clg_logo1.png" alt="Samskruti College location">
+            <div>
+              <strong>Samskruti College</strong>
+              <span>Ghatkesar, Hyderabad</span>
+              <b>Open in Google Maps →</b>
+            </div>
+          </a>
+          <p class="footer-email">applix@samskruti.ac.in</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2027 APPLIX Conference</span><span>Registration & Privacy</span></div>
+    </div>
+  </footer>
+
+  <img class="college-emblem" src="assets/clg logo.jpeg" alt="Samskruti College emblem">
+
+  <script>
+    const menu = document.querySelector('.menu');
+    const links = document.querySelector('.links');
+    menu.addEventListener('click', () => links.classList.toggle('open'));
+    document.querySelectorAll('.links a').forEach(link => {
+      link.addEventListener('click', () => links.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
